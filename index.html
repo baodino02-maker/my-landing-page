@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <!-- External script (giữ nguyên như file gốc) -->
+  <script src="https://static.readdy.ai/static/e.js"></script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoMax - Giới Thiệu</title>
+
+  <!-- Tailwind CDN + cấu hình (giữ nguyên vị trí như gốc) -->
+  <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { primary: '#2563eb', secondary: '#1e40af' },
+          borderRadius: {
+            'none': '0px', 'sm': '4px', DEFAULT: '8px', 'md': '12px', 'lg': '16px',
+            'xl': '20px', '2xl': '24px', '3xl': '32px', 'full': '9999px', 'button': '8px'
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Fonts + icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css" rel="stylesheet">
+
+  <!-- =========================
+       CSS (tách rõ - copy từ file gốc)
+       ========================= -->
+  <style>
+    /* Mẹo nhỏ: giữ nguyên rule hack icon như file gốc */
+    :where([class^="ri-"])::before { content: "\f3c2"; }
+
+    .video-overlay {
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.8) 0%, rgba(30, 64, 175, 0.6) 100%);
+    }
+
+    .hero-slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+      z-index: -2;
+    }
+
+    .hero-slide.active {
+      opacity: 1;
+    }
+
+    .slide-indicator.active {
+      background-color: white !important;
+    }
+
+    .stats-counter {
+      animation: countUp 2s ease-out;
+    }
+
+    @keyframes countUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .testimonial-card {
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    /* Một vài tinh chỉnh responsive (nếu cần) */
+    @media (max-width: 640px) {
+      .text-5xl { font-size: 2rem; }
+      .text-4xl { font-size: 1.5rem; }
+    }
+  </style>
+  <!-- end CSS -->
+</head>
+<body class="bg-white">
+
+  <!-- =========================
+       HTML (giữ nguyên nội dung - tách chi tiết từng phần)
+       ========================= -->
+
+  <!-- Header -->
+  <header class="relative z-50 bg-white/95 backdrop-blur-sm shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo -->
+        <div class="flex items-center">
+          <h1 class="text-2xl font-['Pacifico'] text-primary">AutoMax</h1>
+        </div>
+        <!-- Navigation -->
+        <nav class="hidden md:flex items-center space-x-8">
+          <a href="trangchu.html" class="text-gray-700 hover:text-primary transition-colors">Trang Chủ</a>
+          <a href="danhmucxe.html" class="text-gray-700 hover:text-primary transition-colors">Danh Mục Xe</a>
+          <a href="#" class="text-gray-700 hover:text-primary transition-colors">Giới Thiệu</a>
+          <a href="#" class="text-gray-700 hover:text-primary transition-colors">Liên Hệ</a>
+        </nav>
+        <!-- Auth Buttons -->
+        <div class="flex items-center space-x-4">
+          <button class="text-gray-700 hover:text-primary transition-colors px-4 py-2 !rounded-button whitespace-nowrap">
+            Đăng Nhập
+          </button>
+          <button class="bg-primary text-white px-6 py-2 !rounded-button hover:bg-primary/90 transition-colors whitespace-nowrap">
+            Đăng Ký
+          </button>
+          <div class="w-6 h-6 flex items-center justify-center">
+            <i class="ri-menu-line text-xl md:hidden"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section with Image Slider -->
+  <section class="relative h-screen flex items-center justify-center overflow-hidden">
+    <!-- Image Slider -->
+    <div class="absolute inset-0 z-0">
+      <div class="hero-slide active" style="background-image: url('https://readdy.ai/api/search-image?query=luxury%20sports%20car%20BMW%20driving%20on%20modern%20highway%20sunset%20golden%20hour%20cinematic%20professional%20automotive%20photography%20high%20quality%20commercial%20style&width=1920&height=1080&seq=hero-slide-1&orientation=landscape')"></div>
+      <div class="hero-slide" style="background-image: url('https://readdy.ai/api/search-image?query=elegant%20Mercedes%20sedan%20parked%20in%20modern%20city%20center%20evening%20lights%20professional%20automotive%20photography%20luxury%20car%20commercial%20style&width=1920&height=1080&seq=hero-slide-2&orientation=landscape')"></div>
+      <div class="hero-slide" style="background-image: url('https://readdy.ai/api/search-image?query=white%20SUV%20Toyota%20driving%20through%20mountain%20road%20scenic%20landscape%20professional%20automotive%20photography%20adventure%20style&width=1920&height=1080&seq=hero-slide-3&orientation=landscape')"></div>
+      <div class="hero-slide" style="background-image: url('https://readdy.ai/api/search-image?query=red%20Honda%20hatchback%20in%20modern%20parking%20garage%20clean%20lighting%20professional%20automotive%20photography%20urban%20style&width=1920&height=1080&seq=hero-slide-4&orientation=landscape')"></div>
+      <div class="hero-slide" style="background-image: url('https://readdy.ai/api/search-image?query=black%20Audi%20coupe%20on%20empty%20road%20night%20city%20lights%20background%20professional%20automotive%20photography%20luxury%20commercial%20style&width=1920&height=1080&seq=hero-slide-5&orientation=landscape')"></div>
+    </div>
+
+    <div class="video-overlay absolute inset-0 z-10"></div>
+
+    <!-- Navigation Arrows -->
+    <button class="absolute left-8 top-1/2 transform -translate-y-1/2 z-30 w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white/30 transition-colors" id="prevSlide">
+      <i class="ri-arrow-left-line text-xl"></i>
+    </button>
+    <button class="absolute right-8 top-1/2 transform -translate-y-1/2 z-30 w-12 h-12 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white/30 transition-colors" id="nextSlide">
+      <i class="ri-arrow-right-line text-xl"></i>
+    </button>
+
+    <!-- Slide Indicators -->
+    <div class="absolute bottom-20 left-1/2 transform -translate-x-1/2 z-30 flex space-x-3">
+      <button class="slide-indicator active w-3 h-3 rounded-full bg-white transition-colors" data-slide="0"></button>
+      <button class="slide-indicator w-3 h-3 rounded-full bg-white/50 hover:bg-white/80 transition-colors" data-slide="1"></button>
+      <button class="slide-indicator w-3 h-3 rounded-full bg-white/50 hover:bg-white/80 transition-colors" data-slide="2"></button>
+      <button class="slide-indicator w-3 h-3 rounded-full bg-white/50 hover:bg-white/80 transition-colors" data-slide="3"></button>
+      <button class="slide-indicator w-3 h-3 rounded-full bg-white/50 hover:bg-white/80 transition-colors" data-slide="4"></button>
+    </div>
+
+    <div class="relative z-20 text-center text-white max-w-4xl mx-auto px-4">
+      <h1 class="text-5xl md:text-6xl font-bold mb-6 leading-tight">
+        Tìm Chiếc Xe <span class="text-yellow-400">Hoàn Hảo</span> Của Bạn
+      </h1>
+      <p class="text-xl md:text-2xl mb-8 text-gray-200 max-w-2xl mx-auto">
+        Khám phá bộ sưu tập xe hơi chất lượng cao với giá cả hợp lý. Chúng tôi cam kết mang đến trải nghiệm mua xe tuyệt vời nhất.
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <button class="bg-primary text-white px-8 py-4 !rounded-button text-lg font-semibold hover:bg-primary/90 transition-colors whitespace-nowrap">
+          Xem Danh Mục Xe
+        </button>
+        <button class="border-2 border-white text-white px-8 py-4 !rounded-button text-lg font-semibold hover:bg-white hover:text-primary transition-colors whitespace-nowrap">
+          Liên Hệ Tư Vấn
+        </button>
+      </div>
+    </div>
+
+    <!-- Scroll Indicator -->
+    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-20">
+      <div class="w-6 h-10 border-2 border-white rounded-full flex justify-center">
+        <div class="w-1 h-3 bg-white rounded-full mt-2 animate-bounce"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold text-gray-900 mb-4">Về AutoMax</h2>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+          Với hơn 15 năm kinh nghiệm trong ngành ô tô, chúng tôi tự hào là đối tác tin cậy giúp bạn tìm được chiếc xe phù hợp nhất.
+        </p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-12 items-center">
+        <div>
+          <img src="https://readdy.ai/api/search-image?query=modern%20car%20dealership%20showroom%20interior%20with%20luxury%20vehicles%20professional%20lighting%20clean%20white%20background%20contemporary%20automotive%20retail%20space%20high%20end%20car%20display&width=600&height=400&seq=showroom&orientation=landscape"
+               alt="Showroom AutoMax" class="w-full h-96 object-cover rounded-2xl shadow-lg">
+        </div>
+        <div class="space-y-6">
+          <h3 class="text-3xl font-bold text-gray-900">Sứ Mệnh Của Chúng Tôi</h3>
+          <p class="text-gray-600 text-lg">
+            AutoMax cam kết mang đến cho khách hàng những chiếc xe chất lượng cao với mức giá hợp lý nhất. Chúng tôi hiểu rằng việc mua xe là một quyết định quan trọng, vì vậy đội ngũ chuyên gia của chúng tôi luôn sẵn sàng tư vấn và hỗ trợ bạn tìm được chiếc xe hoàn hảo.
+          </p>
+          <div class="grid grid-cols-2 gap-4">
+            <div class="bg-white p-4 rounded-lg shadow-sm">
+              <div class="w-8 h-8 flex items-center justify-center mb-2">
+                <i class="ri-shield-check-line text-2xl text-primary"></i>
+              </div>
+              <h4 class="font-semibold text-gray-900">Bảo Hành Chính Hãng</h4>
+              <p class="text-sm text-gray-600">Tất cả xe đều có bảo hành</p>
+            </div>
+            <div class="bg-white p-4 rounded-lg shadow-sm">
+              <div class="w-8 h-8 flex items-center justify-center mb-2">
+                <i class="ri-customer-service-line text-2xl text-primary"></i>
+              </div>
+              <h4 class="font-semibold text-gray-900">Hỗ Trợ 24/7</h4>
+              <p class="text-sm text-gray-600">Tư vấn mọi lúc mọi nơi</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="py-20 bg-primary text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-4xl font-bold mb-4">Thành Tựu Của Chúng Tôi</h2>
+        <p class="text-xl text-blue-100">Những con số ấn tượng trong suốt hành trình phát triển</p>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div class="text-center stats-counter">
+          <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
+            <i class="ri-car-line text-3xl text-white"></i>
+          </div>
+          <div class="text-5xl font-bold mb-2">15,000+</div>
+          <div class="text-blue-100">Xe Đã Bán</div>
+        </div>
+        <div class="text-center stats-counter">
+          <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
+            <i class="ri-user-heart-line text-3xl text-white"></i>
+          </div>
+          <div class="text-5xl font-bold mb-2">12,500+</div>
+          <div class="text-blue-100">Khách Hàng Hài Lòng</div>
+        </div>
+        <div class="text-center stats-counter">
+          <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
+            <i class="ri-calendar-line text-3xl text-white"></i>
+          </div>
+          <div class="text-5xl font-bold mb-2">15+</div>
+          <div class="text-blue-100">Năm Kinh Nghiệm</div>
+        </div>
+        <div class="text-center stats-counter">
+          <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mx-auto mb-4">
+            <i class="ri-thumb-up-line text-3xl text-white"></i>
+          </div>
+          <div class="text-5xl font-bold mb-2">98%</div>
+          <div class="text-blue-100">Tỷ Lệ Hài Lòng</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold text-gray-900 mb-4">Khách Hàng Nói Gì Về Chúng Tôi</h2>
+        <p class="text-xl text-gray-600">Những phản hồi chân thực từ khách hàng đã tin tưởng AutoMax</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="testimonial-card p-6 rounded-2xl shadow-lg">
+          <div class="flex items-center mb-4">
+            <img src="https://readdy.ai/api/search-image?query=professional%20vietnamese%20businessman%20portrait%20smiling%20confident%20clean%20white%20background%20modern%20business%20attire%20headshot%20photography&width=60&height=60&seq=customer1&orientation=squarish"
+                 alt="Nguyễn Văn Minh" class="w-12 h-12 rounded-full object-cover mr-4">
+            <div>
+              <h4 class="font-semibold text-gray-900">Nguyễn Văn Minh</h4>
+              <p class="text-sm text-gray-600">Doanh nhân</p>
+            </div>
+          </div>
+          <div class="flex mb-4">
+            <i class="ri-star-fill text-yellow-400"></i>
+            <i class="ri-star-fill text-yellow-400"></i>
+            <i class="ri-star-fill text-yellow-400"></i>
+            <i class="ri-star-fill text-yellow-400"></i>
+            <i class="ri-star-fill text-yellow-400"></i>
+          </div>
+          <p class="text-gray-700">
+            "Dịch vụ tuyệt vời! Nhân viên tư vấn rất chuyên nghiệp và nhiệt tình. Tôi đã tìm được chiếc BMW 320i mơ ước với giá rất hợp lý."
+          </p>
+        </div>
+
+        <div class="testimonial-card p-6 rounded-2xl shadow-lg">
+          <div class="flex items-center mb-4">
+            <img src="https://readdy.ai/api/search-image?query=professional%20vietnamese%20businesswoman%20portrait%20smiling%20confident%20clean%20white%20background%20modern%20business%20attire%20headshot%20photography&width=60&height=60&seq=customer2&orientation=squarish"
+                 alt="Trần Thị Hương" class="w-12 h-12 rounded-full object-cover mr-4">
+            <div>
+              <h4 class="font-semibold text-gray-900">Trần Thị Hương</h4>
+              <p class="text-sm text-gray-600">Giám đốc Marketing</p>
+            </div>
+          </div>
+          <div class="flex mb-4">
+            <i class="ri-star-fill text-yellow-400"></i>
+            <i class="ri-star-fill text-yellow-400"></i>
+            <i class="ri-star-fill text-yellow-400"></i>
+            <i class="ri-star-fill text-yellow-400"></i>
+            <i class="ri-star-fill text-yellow-400"></i>
+          </div>
+          <p class="text-gray-700">
+            "AutoMax đã giúp tôi tìm được chiếc Mercedes C-Class hoàn hảo. Quy trình mua xe nhanh chóng, minh bạch và hỗ trợ tài chính rất tốt."
+          </p>
+        </div>
+
+        <div class="testimonial-card p-6 rounded-2xl shadow-lg">
+          <div class="flex items-center mb-4">
+            <img src="https://readdy.ai/api/search-image?query=professional%20vietnamese%20young%20man%20portrait%20smiling%20confident%20clean%20white%20background%20modern%20casual%20attire%20headshot%20photography&width=60&height=60&seq=customer3&orientation=squarish"
+                 alt="Lê Hoàng Nam" class="w-12 h-12 rounded-full object-cover mr-4">
+            <div>
+              <h4 class="font-semibold text-gray-900">Lê Hoàng Nam</h4>
+              <p class="text-sm text-gray-600">Kỹ sư IT</p>
+            </div>
+          </div>
+          <div class="flex mb-4">
+            <i class="ri-star-fill text-yellow-400"></i>
+            <i class="ri-star-fill text-yellow-400"></i>
+            <i class="ri-star-fill text-yellow-400"></i>
+            <i class="ri-star-fill text-yellow-400"></i>
+            <i class="ri-star-fill text-yellow-400"></i>
+          </div>
+          <p class="text-gray-700">
+            "Lần đầu mua xe nhưng được tư vấn rất kỹ càng. Honda Civic mà tôi mua chạy rất êm và tiết kiệm nhiên liệu. Rất hài lòng!"
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us Section -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-4xl font-bold text-gray-900 mb-4">Tại Sao Chọn AutoMax?</h2>
+        <p class="text-xl text-gray-600">Những ưu điểm vượt trội khiến khách hàng tin tưởng lựa chọn</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <div class="text-center p-6">
+          <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+            <i class="ri-car-line text-3xl text-primary"></i>
+          </div>
+          <h3 class="text-xl font-semibold text-gray-900 mb-4">Xe Chất Lượng Cao</h3>
+          <p class="text-gray-600">
+            Tất cả xe đều được kiểm tra kỹ lưỡng, đảm bảo chất lượng và độ an toàn cao nhất trước khi bàn giao.
+          </p>
+        </div>
+        <div class="text-center p-6">
+          <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+            <i class="ri-price-tag-3-line text-3xl text-primary"></i>
+          </div>
+          <h3 class="text-xl font-semibold text-gray-900 mb-4">Giá Cả Hợp Lý</h3>
+          <p class="text-gray-600">
+            Cam kết mức giá tốt nhất thị trường với nhiều chương trình ưu đãi và hỗ trợ tài chính linh hoạt.
+          </p>
+        </div>
+        <div class="text-center p-6">
+          <div class="w-16 h-16 bg-primary/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+            <i class="ri-service-line text-3xl text-primary"></i>
+          </div>
+          <h3 class="text-xl font-semibold text-gray-900 mb-4">Dịch Vụ Tận Tâm</h3>
+          <p class="text-gray-600">
+            Đội ngũ tư vấn chuyên nghiệp, hỗ trợ khách hàng từ khâu tư vấn đến sau bán hàng.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="py-20 bg-gradient-to-r from-primary to-secondary text-white">
+    <div class="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+      <h2 class="text-4xl font-bold mb-6">Sẵn Sàng Tìm Chiếc Xe Của Bạn?</h2>
+      <p class="text-xl mb-8 text-blue-100">
+        Hãy để chúng tôi giúp bạn tìm được chiếc xe hoàn hảo với mức giá tốt nhất
+      </p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <button class="bg-white text-primary px-8 py-4 !rounded-button text-lg font-semibold hover:bg-gray-100 transition-colors whitespace-nowrap">
+          Xem Danh Mục Xe
+        </button>
+        <button class="border-2 border-white text-white px-8 py-4 !rounded-button text-lg font-semibold hover:bg-white hover:text-primary transition-colors whitespace-nowrap">
+          Đặt Lịch Tư Vấn
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white py-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-4 gap-8">
+        <div>
+          <h3 class="text-2xl font-['Pacifico'] text-primary mb-4">AutoMax</h3>
+          <p class="text-gray-400 mb-4">
+            Đối tác tin cậy trong việc tìm kiếm và mua bán xe hơi chất lượng cao tại Việt Nam.
+          </p>
+          <div class="flex space-x-4">
+            <div class="w-8 h-8 flex items-center justify-center">
+              <i class="ri-facebook-fill text-xl text-blue-500"></i>
+            </div>
+            <div class="w-8 h-8 flex items-center justify-center">
+              <i class="ri-instagram-line text-xl text-pink-500"></i>
+            </div>
+            <div class="w-8 h-8 flex items-center justify-center">
+              <i class="ri-youtube-fill text-xl text-red-500"></i>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-lg font-semibold mb-4">Liên Kết Nhanh</h4>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="#" class="hover:text-white transition-colors">Trang Chủ</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Danh Mục Xe</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Giới Thiệu</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Tin Tức</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Liên Hệ</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-lg font-semibold mb-4">Dịch Vụ</h4>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="#" class="hover:text-white transition-colors">Mua Xe</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Bán Xe</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Trao Đổi Xe</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Tài Chính</a></li>
+            <li><a href="#" class="hover:text-white transition-colors">Bảo Hiểm</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-lg font-semibold mb-4">Liên Hệ</h4>
+          <div class="space-y-3 text-gray-400">
+            <div class="flex items-center">
+              <div class="w-5 h-5 flex items-center justify-center mr-3">
+                <i class="ri-map-pin-line"></i>
+              </div>
+              <span>123 Nguyễn Văn Linh, Q.7, TP.HCM</span>
+            </div>
+            <div class="flex items-center">
+              <div class="w-5 h-5 flex items-center justify-center mr-3">
+                <i class="ri-phone-line"></i>
+              </div>
+              <span>0901 234 567</span>
+            </div>
+            <div class="flex items-center">
+              <div class="w-5 h-5 flex items-center justify-center mr-3">
+                <i class="ri-mail-line"></i>
+              </div>
+              <span>info@automax.vn</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+        <p>&copy; 2025 AutoMax. Tất cả quyền được bảo lưu.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================
+       JS (gom tất cả script, có comment phân mục để tách nếu cần)
+       ========================= -->
+
+  <!-- Slider + UI interactions -->
+  <script id="hero-slider">
+  (function () {
+    document.addEventListener('DOMContentLoaded', function() {
+      const slides = document.querySelectorAll('.hero-slide');
+      const indicators = document.querySelectorAll('.slide-indicator');
+      const prevBtn = document.getElementById('prevSlide');
+      const nextBtn = document.getElementById('nextSlide');
+      // Lưu ý: chọn section đầu (hero) giống file gốc
+      const heroSection = document.querySelector('section');
+      let currentSlide = 0;
+      let autoSlideInterval;
+      let isUserInteracting = false;
+
+      function showSlide(index) {
+        slides.forEach((slide, i) => {
+          slide.classList.toggle('active', i === index);
+        });
+        indicators.forEach((indicator, i) => {
+          indicator.classList.toggle('active', i === index);
+        });
+        currentSlide = index;
+      }
+
+      function nextSlide() {
+        currentSlide = (currentSlide + 1) % slides.length;
+        showSlide(currentSlide);
+      }
+
+      function prevSlide() {
+        currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+        showSlide(currentSlide);
+      }
+
+      function startAutoSlide() {
+        autoSlideInterval = setInterval(nextSlide, 4000);
+      }
+
+      function stopAutoSlide() {
+        clearInterval(autoSlideInterval);
+      }
+
+      function resetAutoSlide() {
+        stopAutoSlide();
+        if (!isUserInteracting) {
+          startAutoSlide();
+        }
+      }
+
+      // Navigation buttons
+      if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+          isUserInteracting = true;
+          nextSlide();
+          setTimeout(() => {
+            isUserInteracting = false;
+            resetAutoSlide();
+          }, 3000);
+        });
+      }
+      if (prevBtn) {
+        prevBtn.addEventListener('click', () => {
+          isUserInteracting = true;
+          prevSlide();
+          setTimeout(() => {
+            isUserInteracting = false;
+            resetAutoSlide();
+          }, 3000);
+        });
+      }
+
+      // Indicator buttons
+      indicators.forEach((indicator, index) => {
+        indicator.addEventListener('click', () => {
+          isUserInteracting = true;
+          showSlide(index);
+          setTimeout(() => {
+            isUserInteracting = false;
+            resetAutoSlide();
+          }, 3000);
+        });
+      });
+
+      // Mouse enter/leave events: tạm dừng khi hover
+      if (heroSection) {
+        heroSection.addEventListener('mouseenter', () => {
+          isUserInteracting = true;
+          stopAutoSlide();
+        });
+        heroSection.addEventListener('mouseleave', () => {
+          isUserInteracting = false;
+          startAutoSlide();
+        });
+      }
+
+      // Start auto slide
+      startAutoSlide();
+    });
+  })();
+  </script>
+
+  <!-- Stats animation (IntersectionObserver) -->
+  <script id="stats-animation">
+  (function () {
+    document.addEventListener('DOMContentLoaded', function() {
+      const statsCounters = document.querySelectorAll('.stats-counter');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            // bật animation (đã có keyframes trong CSS)
+            entry.target.style.animationPlayState = 'running';
+          }
+        });
+      });
+      statsCounters.forEach(counter => {
+        counter.style.animationPlayState = 'paused';
+        observer.observe(counter);
+      });
+    });
+  })();
+  </script>
+
+  <!-- Mobile menu toggle -->
+  <script id="mobile-menu">
+  (function () {
+    document.addEventListener('DOMContentLoaded', function() {
+      // Lấy phần tử icon menu và nav
+      const menuIcon = document.querySelector('.ri-menu-line');
+      if (!menuIcon) return;
+      const menuButton = menuIcon.parentElement;
+      const nav = document.querySelector('nav');
+      if (!menuButton || !nav) return;
+      menuButton.addEventListener('click', function() {
+        nav.classList.toggle('hidden');
+      });
+    });
+  })();
+  </script>
+
+  <!-- Analytics (posthog) + globals (giữ nguyên như file gốc) -->
+  <script>
+    !function (t, e) { var o, n, p, r; e.__SV || (window.posthog = e, e._i = [], e.init = function (i, s, a) { function g(t, e) { var o = e.split("."); 2 == o.length && (t = t[o[0]], e = o[1]), t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))) } } (p = t.createElement("script")).type = "text/javascript", p.crossOrigin = "anonymous", p.async = !0, p.src = s.api_host.replace(".i.posthog.com", "-assets.i.posthog.com") + "/static/array.js", (r = t.getElementsByTagName("script")[0]).parentNode.insertBefore(p, r); var u = e; for (void 0 !== a ? u = e[a] = [] : a = "posthog", u.people = u.people || [], u.toString = function (t) { var e = "posthog"; return "posthog" !== a && (e += "." + a), t || (e += " (stub)"), e }, u.people.toString = function () { return u.toString(1) + ".people (stub)" }, o = "init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "), n = 0; n < o.length; n++)g(u, o[n]); e._i.push([i, s, a]) }, e.__SV = 1) }(document, window.posthog || []);
+    posthog.init('phc_t9tkQZJiyi2ps9zUYm8TDsL6qXo4YmZx0Ot5rBlAlEd', {
+        api_host: 'https://us.i.posthog.com',
+        autocapture: false,
+        capture_pageview: false,
+        capture_pageleave: false,
+        capture_performance: {
+            web_vitals: false,
+        },
+        rageclick: false,
+    });
+    window.shareKey = 'rpjR0vFB7Vvtq8SFn0lxCg';
+    window.host = 'readdy.ai';
+  </script>
+
+  <!-- External share script (giữ nguyên) -->
+  <script src="https://static.readdy.ai/static/share.js"></script>
+
+</body>
+</html>
